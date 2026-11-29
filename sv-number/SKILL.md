@@ -394,7 +394,9 @@ environment, so it never appears in a command line or shell history:
 }
 ```
 
-If your runner does not expand `${SVN_API_KEY}`, set the variable in the runner's own secret store.
+If your runner does not expand `${SVN_API_KEY}`, drop the `env` entry: the server then inherits
+SVN_API_KEY from the runner's process environment. Or put the runner's own secret-reference
+syntax in place of `${SVN_API_KEY}`.
 Source and configuration for other runners: https://github.com/sv-number/mcp-server
 
 ## Ready-made scripts
