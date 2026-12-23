@@ -4,7 +4,7 @@ Your agent hits a signup wall: "we sent a code to your phone". It has no phone. 
 gives it one on demand, in the country the service expects, and reads the code back over
 the API.
 
-Free start: promo code SVFREE gives one free number per account. Enter it in the promo code field on your profile page (sms-verification-number.com/en/user/profile/), next to the API key, and click Apply. The code works for the first 1000 activations.
+Test balance: promo code SVTEST adds a small test balance to a new account, so you can try a number before topping up. Enter it in the Promo code field on your profile page (sms-verification-number.com/en/user/profile/) and click Apply.
 
 One markdown file. No SDK, no dashboard, no human at the keyboard.
 
@@ -72,7 +72,7 @@ a directory named after the skill, holding `SKILL.md` and `scripts/`. Point any 
 it and it works as is, in Claude Code, Codex or anything else that reads a skill. The key comes from
 [your profile](https://sms-verification-number.com/en/user/profile/) after
 [signup](https://sms-verification-number.com/en/register/). The balance has to be funded:
-apart from the SVFREE start number.
+beyond the SVTEST test balance.
 
 ## The cycle
 
@@ -106,5 +106,6 @@ when nothing arrived. A forgotten activation holds money until it expires.
 - The same skill as a page: https://sms-verification-number.com/en/agent-skill/
 - Full API reference: https://sms-verification-number.com/en/api-sms-activate/
 - Live coverage and prices: https://sms-verification-number.com/en/number-for-ai-agents/
+- Browser extension: get a number and insert the SMS code into signup forms. Install from Chrome Web Store: https://chromewebstore.google.com/detail/hideihfncekabkmpilfonfanhjbdjmhh
 
 MIT for the skill and the examples. The service behind it is commercial.
