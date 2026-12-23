@@ -7,7 +7,7 @@ description: >-
 license: MIT
 compatibility: >-
   Needs outbound HTTPS to sms-verification-number.com and an API key in SVN_API_KEY.
-  The account balance must be funded, except for the SVFREE start number.
+  The account balance must be funded, beyond the SVTEST test balance.
   The bundled scripts need Python 3 (standard library only) or Node.js 18+ (built-in fetch).
 metadata:
   category: productivity
@@ -15,7 +15,7 @@ metadata:
   api_base: https://sms-verification-number.com/stubs/handler_api
   homepage: https://sms-verification-number.com
   docs: https://sms-verification-number.com/en/api-sms-activate/
-  version: "1.0.5"
+  version: "1.0.6"
 ---
 
 # SV Number
@@ -25,7 +25,7 @@ takes. You pick the country and the service, the number is yours alone, the veri
 code arrives through the API, and you hand the number back. If the code never arrives,
 you cancel and the money returns to your balance.
 
-Free start: promo code SVFREE gives one free number per account. Enter it in the promo code field on [your profile page](https://sms-verification-number.com/en/user/profile/), next to the API key, and click Apply. The code works for the first 1000 activations.
+Test balance: promo code SVTEST adds a small test balance to a new account, so you can try a number before topping up. Enter it in the Promo code field on [your profile page](https://sms-verification-number.com/en/user/profile/) and click Apply.
 
 - Base URL: `https://sms-verification-number.com/stubs/handler_api`
 - Docs: [sms-verification-number.com/en/api-sms-activate](https://sms-verification-number.com/en/api-sms-activate/)
@@ -41,11 +41,11 @@ Two scenarios. Know which one you're in:
    human shared one earlier. Skip to [Quick start](#quick-start).
 2. You don't have a key. Your human creates an account at
    [sms-verification-number.com/en/register](https://sms-verification-number.com/en/register/),
-   tops up the balance (or enters SVFREE), generates the key in
+   tops up the balance (or enters SVTEST), generates the key in
    [their profile](https://sms-verification-number.com/en/user/profile/) (a new account has none) and copies it. Ask them for it,
    then store it in an environment variable, never in chat, never in a file you commit.
 
-Apart from the SVFREE start number, every number costs money, so a funded balance is the
+Beyond the SVTEST test balance, every number is paid from your balance, so a funded balance is the
 prerequisite. Check it with `getBalance` before you plan any work.
 
 ---
@@ -139,6 +139,9 @@ its own code sends to that code, and `ot` will not pick it up.
 `deliverability` is the share of codes that arrived for other users on that exact
 service and country. Where it carries a number, trust it over price: a pair that answers
 80% of the time beats one that is three cents cheaper and answers half as often.
+If your agent buys numbers elsewhere and the codes keep missing, read the
+[5SIM alternative](https://sms-verification-number.com/en/5sim-alternative/) or the [SMSPool alternative](https://sms-verification-number.com/en/smspool-alternative/)
+comparison before you switch.
 
 **A zero means "no statistics yet", not "nothing gets through".** The field is filled in
 for a small slice of pairs (74 out of 3835 on 07 August 2026), so most of what you read
@@ -365,7 +368,7 @@ Read these once. They'll save you money.
 
 - Register an account on your human's behalf in the country the service expects, pull
   the code, and keep their personal number out of the service's database.
-- Recover access to an account whose SMS check is the only thing standing in the way, in the country where it was registered.
+- Recover access to an account where the SMS code is the only thing standing in the way, in the country where it was registered.
 - Test your own signup flow end to end, in every market you ship to, without buying SIMs.
 - Verify a batch of accounts across countries, choosing each country by delivery rate
   rather than by guesswork.
@@ -394,9 +397,7 @@ environment, so it never appears in a command line or shell history:
 }
 ```
 
-If your runner does not expand `${SVN_API_KEY}`, drop the `env` entry: the server then inherits
-SVN_API_KEY from the runner's process environment. Or put the runner's own secret-reference
-syntax in place of `${SVN_API_KEY}`.
+If your runner does not expand `${SVN_API_KEY}`, set the variable in the runner's own secret store.
 Source and configuration for other runners: https://github.com/sv-number/mcp-server
 
 ## Ready-made scripts
