@@ -28,7 +28,7 @@ you cancel and the money returns to your balance.
 Test balance: promo code SVTEST adds a small test balance to a new account, so you can try a number before topping up. Enter it in the Promo code field on [your profile page](https://sms-verification-number.com/en/user/profile/) and click Apply.
 
 - Base URL: `https://sms-verification-number.com/stubs/handler_api`
-- Docs: [sms-verification-number.com/en/api-sms-activate](https://sms-verification-number.com/en/api-sms-activate/)
+- [API for receiving SMS codes](https://sms-verification-number.com/en/api-sms-activate/)
 - Human console: [sms-verification-number.com](https://sms-verification-number.com/en/)
 
 ---
@@ -410,7 +410,7 @@ argument (`python scripts/order_number.py tg 6 1.50`) so a paid order never exce
 
 ## Learn more
 
-- Full API documentation: [sms-verification-number.com/en/api-sms-activate](https://sms-verification-number.com/en/api-sms-activate/)
+- [SMS activation API documentation](https://sms-verification-number.com/en/api-sms-activate/)
 - Get an API key: [your profile](https://sms-verification-number.com/en/user/profile/)
 - Prices and availability by country: [the buying widget](https://sms-verification-number.com/en/#widget)
 - Refund rules: [refund policy](https://sms-verification-number.com/en/refund-policy/)

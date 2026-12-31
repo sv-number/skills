@@ -104,7 +104,7 @@ when nothing arrived. A forgotten activation holds money until it expires.
 
 - Skill file: [`sv-number/SKILL.md`](sv-number/SKILL.md)
 - The same skill as a page: https://sms-verification-number.com/en/agent-skill/
-- Full API reference: https://sms-verification-number.com/en/api-sms-activate/
+- [SMS activation API documentation](https://sms-verification-number.com/en/api-sms-activate/)
 - Live coverage and prices: https://sms-verification-number.com/en/number-for-ai-agents/
 - Browser extension: get a number and insert the SMS code into signup forms. Install from Chrome Web Store: https://chromewebstore.google.com/detail/hideihfncekabkmpilfonfanhjbdjmhh
 
